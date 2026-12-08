@@ -1,0 +1,979 @@
+/* ==========================================================================
+   PROPUESTA B — IMPRENTA / JUEGO DE MESA TÁCTIL
+   100% encapsulado bajo .preview-imprenta (cero fugas globales)
+   Paleta de 3 tintas de imprenta + papel prensa (WCAG AA verificado)
+   ========================================================================== */
+
+.preview-imprenta {
+  --imp-table: #EFECE4;
+  --imp-mat: #E3DDD0;
+  --imp-card: #FDFBF6;
+  --imp-paper-alt: #F6F3EB;
+  --imp-ink: #141413;
+  --imp-ink-soft: #44423C;
+  --imp-vermilion: #B43425;
+  --imp-vermilion-dark: #8F271B;
+  --imp-green: #17594A;
+  --imp-green-tint: #E6F0EC;
+  --imp-vermilion-tint: #F8EAE7;
+
+  --imp-font-display: 'Bricolage Grotesque', Georgia, 'Times New Roman', serif;
+  --imp-font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --imp-font-mono: 'Space Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  min-height: 100vh;
+  background-color: var(--imp-table);
+  color: var(--imp-ink);
+  font-family: var(--imp-font-body);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+.preview-imprenta *,
+.preview-imprenta *::before,
+.preview-imprenta *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Barra superior de edición ---------- */
+.preview-imprenta .imp-topbar {
+  background-color: var(--imp-card);
+  border-bottom: 2px solid var(--imp-ink);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.preview-imprenta .imp-topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.preview-imprenta .imp-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  flex-wrap: wrap;
+}
+
+.preview-imprenta .imp-edition-label {
+  font-family: var(--imp-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--imp-ink-soft);
+  padding-left: 0.875rem;
+  border-left: 2px solid var(--imp-ink);
+}
+
+.preview-imprenta .imp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+
+/* ---------- Botones táctiles de imprenta ---------- */
+.preview-imprenta .imp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  font-family: var(--imp-font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--imp-ink);
+  background-color: var(--imp-card);
+  border: 2px solid var(--imp-ink);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--imp-ink);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.preview-imprenta .imp-btn:hover:not(:disabled) {
+  background-color: var(--imp-paper-alt);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn:focus-visible {
+  outline: 3px solid var(--imp-vermilion);
+  outline-offset: 2px;
+}
+
+.preview-imprenta .imp-btn-primary {
+  background-color: var(--imp-ink);
+  color: var(--imp-card);
+  border-color: var(--imp-ink);
+  box-shadow: 3px 3px 0 var(--imp-vermilion);
+}
+
+.preview-imprenta .imp-btn-primary:hover:not(:disabled) {
+  background-color: #262523;
+  box-shadow: 4px 4px 0 var(--imp-vermilion);
+}
+
+.preview-imprenta .imp-btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--imp-vermilion);
+}
+
+.preview-imprenta .imp-btn-vermilion {
+  background-color: var(--imp-vermilion);
+  color: var(--imp-card);
+  border-color: var(--imp-ink);
+  box-shadow: 3px 3px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn-vermilion:hover:not(:disabled) {
+  background-color: var(--imp-vermilion-dark);
+  box-shadow: 4px 4px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn-vermilion:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn-green {
+  background-color: var(--imp-green);
+  color: var(--imp-card);
+  border-color: var(--imp-ink);
+  box-shadow: 3px 3px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn-green:hover:not(:disabled) {
+  background-color: #12473B;
+  box-shadow: 4px 4px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn-ghost {
+  background-color: transparent;
+  box-shadow: none;
+  border-width: 1.5px;
+  padding: 0.45rem 0.75rem;
+}
+
+.preview-imprenta .imp-btn-ghost:hover:not(:disabled) {
+  background-color: var(--imp-card);
+  transform: translate(0, 0);
+  box-shadow: 2px 2px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn-ghost:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn:disabled {
+  background-color: var(--imp-mat);
+  color: var(--imp-ink-soft);
+  border: 2px dashed var(--imp-ink-soft);
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.preview-imprenta .imp-btn-sm {
+  padding: 0.4rem 0.7rem;
+  font-size: 0.8125rem;
+  box-shadow: 2px 2px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn-sm:hover:not(:disabled) {
+  box-shadow: 3px 3px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-btn-sm:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 0.5px 0.5px 0 var(--imp-ink);
+}
+
+/* ---------- Contenedor principal ---------- */
+.preview-imprenta .imp-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.75rem;
+}
+
+/* ---------- Cabecera editorial sobria ---------- */
+.preview-imprenta .imp-masthead {
+  border-bottom: 2px solid var(--imp-ink);
+  padding-bottom: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.preview-imprenta .imp-kicker {
+  font-family: var(--imp-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--imp-vermilion);
+  margin: 0 0 0.35rem;
+}
+
+.preview-imprenta .imp-title {
+  font-family: var(--imp-font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--imp-ink);
+}
+
+.preview-imprenta .imp-subtitle {
+  margin: 0.5rem 0 0;
+  max-width: 60ch;
+  font-size: 0.975rem;
+  color: var(--imp-ink-soft);
+}
+
+.preview-imprenta .imp-colophon {
+  font-family: var(--imp-font-mono);
+  font-size: 0.75rem;
+  color: var(--imp-ink-soft);
+  text-align: right;
+  line-height: 1.5;
+}
+
+/* ---------- Encabezados de sección ---------- */
+.preview-imprenta .imp-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.preview-imprenta .imp-section-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.preview-imprenta .imp-section-num {
+  font-family: var(--imp-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border: 1.5px solid var(--imp-ink);
+  background-color: var(--imp-card);
+  border-radius: 2px;
+}
+
+.preview-imprenta .imp-section-title {
+  font-family: var(--imp-font-display);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.preview-imprenta .imp-section-note {
+  font-family: var(--imp-font-mono);
+  font-size: 0.75rem;
+  color: var(--imp-ink-soft);
+  margin: 0;
+}
+
+/* ==========================================================================
+   SECCIÓN 1 — MESA DE LOTERÍA IMPRESA
+   Tapete físico diferenciado del fichero de consulta
+   ========================================================================== */
+.preview-imprenta .imp-table-mat {
+  background-color: var(--imp-mat);
+  border: 2px solid var(--imp-ink);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--imp-ink);
+  padding: 1.5rem;
+  position: relative;
+}
+
+.preview-imprenta .imp-mat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1.5px solid var(--imp-ink);
+}
+
+.preview-imprenta .imp-status-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--imp-ink);
+  min-height: 1.75rem;
+}
+
+.preview-imprenta .imp-status-strip[data-tone="ok"] {
+  color: var(--imp-green);
+}
+
+.preview-imprenta .imp-status-strip[data-tone="warn"] {
+  color: var(--imp-vermilion);
+}
+
+.preview-imprenta .imp-status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  border: 1.5px solid var(--imp-ink);
+  background-color: var(--imp-card);
+  flex-shrink: 0;
+}
+
+.preview-imprenta .imp-status-strip[data-tone="ok"] .imp-status-dot {
+  background-color: var(--imp-green);
+}
+
+.preview-imprenta .imp-status-strip[data-tone="warn"] .imp-status-dot {
+  background-color: var(--imp-vermilion);
+}
+
+.preview-imprenta .imp-toggle-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--imp-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--imp-ink);
+  cursor: pointer;
+  user-select: none;
+  padding: 0.3rem 0.6rem;
+  background-color: var(--imp-card);
+  border: 1.5px solid var(--imp-ink);
+  border-radius: 4px;
+}
+
+.preview-imprenta .imp-toggle-label input {
+  accent-color: var(--imp-ink);
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+
+.preview-imprenta .imp-game-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 310px) 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (max-width: 820px) {
+  .preview-imprenta .imp-game-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Columna izquierda: El Cantador (mazo apilado) ---------- */
+.preview-imprenta .imp-caller-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.preview-imprenta .imp-caller-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--imp-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--imp-ink);
+}
+
+.preview-imprenta .imp-deck-stack {
+  position: relative;
+  padding-right: 10px;
+  padding-bottom: 10px;
+}
+
+.preview-imprenta .imp-deck-layer-2,
+.preview-imprenta .imp-deck-layer-1 {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--imp-ink);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.preview-imprenta .imp-deck-layer-2 {
+  background-color: var(--imp-paper-alt);
+  transform: translate(8px, 8px);
+}
+
+.preview-imprenta .imp-deck-layer-1 {
+  background-color: var(--imp-card);
+  transform: translate(4px, 4px);
+}
+
+.preview-imprenta .imp-caller-card {
+  position: relative;
+  background-color: var(--imp-card);
+  border: 2px solid var(--imp-ink);
+  border-radius: 2px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  animation: imprenta-deal 220ms cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+.preview-imprenta .imp-caller-card-inner {
+  border: 1px solid var(--imp-ink);
+  padding: 0.85rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.preview-imprenta .imp-caller-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--imp-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--imp-ink-soft);
+}
+
+.preview-imprenta .imp-caller-word {
+  font-family: var(--imp-font-display);
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--imp-ink);
+  margin: 0.15rem 0 0;
+}
+
+.preview-imprenta .imp-caller-phonetic {
+  font-family: var(--imp-font-mono);
+  font-size: 0.85rem;
+  color: var(--imp-vermilion);
+  font-weight: 700;
+  margin: 0;
+}
+
+.preview-imprenta .imp-caller-spanish {
+  font-size: 0.9rem;
+  color: var(--imp-ink-soft);
+  margin: 0;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--imp-ink);
+}
+
+.preview-imprenta .imp-caller-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.preview-imprenta .imp-caller-secondary-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.preview-imprenta .imp-caller-secondary-row .imp-btn {
+  flex: 1;
+}
+
+/* ---------- Columna derecha: Cartón impreso con 2 naipes ---------- */
+.preview-imprenta .imp-board-frame {
+  background-color: var(--imp-card);
+  border: 2px solid var(--imp-ink);
+  border-radius: 4px;
+  padding: 1.1rem;
+  box-shadow: 4px 4px 0 var(--imp-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.preview-imprenta .imp-board-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--imp-ink);
+}
+
+.preview-imprenta .imp-board-title {
+  font-family: var(--imp-font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.preview-imprenta .imp-board-counter {
+  font-family: var(--imp-font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--imp-ink-soft);
+}
+
+.preview-imprenta .imp-cards-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+@media (max-width: 540px) {
+  .preview-imprenta .imp-cards-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Carta individual de Lotería (proporción clásica de naipe) ---------- */
+.preview-imprenta .imp-loteria-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  padding: 0.45rem;
+  background-color: var(--imp-card);
+  border: 2px solid var(--imp-ink);
+  border-radius: 2px;
+  box-shadow: 3px 3px 0 var(--imp-ink);
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 140ms ease;
+}
+
+.preview-imprenta .imp-loteria-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-loteria-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--imp-ink);
+}
+
+.preview-imprenta .imp-loteria-card:focus-visible {
+  outline: 3px solid var(--imp-vermilion);
+  outline-offset: 2px;
+}
+
+.preview-imprenta .imp-loteria-card[data-marked="true"] {
+  background-color: var(--imp-green-tint);
+  border-color: var(--imp-green);
+  box-shadow: 2px 2px 0 var(--imp-green);
+}
+
+.preview-imprenta .imp-loteria-card[data-shake="true"] {
+  animation: imprenta-shake 280ms ease;
+  background-color: var(--imp-vermilion-tint);
+}
+
+.preview-imprenta .imp-loteria-inner {
+  flex: 1;
+  border: 1.5px solid var(--imp-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.55rem;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--imp-card);
+}
+
+.preview-imprenta .imp-loteria-card[data-marked="true"] .imp-loteria-inner {
+  border-color: var(--imp-green);
+}
+
+.preview-imprenta .imp-loteria-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+  z-index: 2;
+}
+
+.preview-imprenta .imp-loteria-num {
+  font-family: var(--imp-font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--imp-ink);
+  line-height: 1;
+}
+
+.preview-imprenta .imp-loteria-grafia {
+  font-family: var(--imp-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.35rem;
+  border: 1px solid var(--imp-ink);
+  background-color: var(--imp-paper-alt);
+  color: var(--imp-ink);
+  line-height: 1.1;
+}
+
+.preview-imprenta .imp-loteria-art-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.25rem;
+  min-height: 0;
+}
+
+.preview-imprenta .imp-loteria-art {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.preview-imprenta .imp-loteria-footer {
+  border-top: 1.5px solid var(--imp-ink);
+  padding-top: 0.45rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.preview-imprenta .imp-loteria-name {
+  font-family: var(--imp-font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1.1;
+  color: var(--imp-ink);
+}
+
+.preview-imprenta .imp-loteria-phonetic {
+  font-family: var(--imp-font-mono);
+  font-size: 0.72rem;
+  color: var(--imp-ink-soft);
+}
+
+.preview-imprenta .imp-loteria-es {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--imp-vermilion);
+}
+
+/* ---------- Ficha física troquelada (esquina superior derecha, NO tapa ilustración) ---------- */
+.preview-imprenta .imp-token {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background-color: var(--imp-vermilion);
+  border: 2px solid var(--imp-ink);
+  box-shadow: 2px 3px 0 var(--imp-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--imp-card);
+  z-index: 5;
+  animation: imprenta-token-drop 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.preview-imprenta .imp-token::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 999px;
+  border: 1.5px dashed var(--imp-card);
+}
+
+/* ---------- Pie del cartón: CTA ¡Lotería! + sello de victoria ---------- */
+.preview-imprenta .imp-board-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1.5px solid var(--imp-ink);
+}
+
+.preview-imprenta .imp-board-hint {
+  font-size: 0.825rem;
+  color: var(--imp-ink-soft);
+  margin: 0;
+}
+
+.preview-imprenta .imp-win-banner {
+  background-color: var(--imp-green-tint);
+  border: 2px solid var(--imp-green);
+  border-radius: 4px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  animation: imprenta-deal 200ms ease;
+}
+
+.preview-imprenta .imp-win-title {
+  font-family: var(--imp-font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--imp-green);
+  margin: 0;
+}
+
+.preview-imprenta .imp-win-sub {
+  font-size: 0.85rem;
+  color: var(--imp-ink);
+  margin: 0.15rem 0 0;
+}
+
+/* ==========================================================================
+   SECCIÓN 2 — FICHERO DE CONSULTA RÁPIDA (GLOSARIO IMPRESO TABULAR)
+   Papel blanco/crema de alta claridad, cero tarjetas SaaS, cero pills amarillos
+   ========================================================================== */
+.preview-imprenta .imp-ledger {
+  background-color: var(--imp-card);
+  border: 2px solid var(--imp-ink);
+  border-radius: 2px;
+  box-shadow: 4px 4px 0 var(--imp-ink);
+  overflow: hidden;
+}
+
+.preview-imprenta .imp-ledger-head {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.35fr) minmax(170px, 1.1fr) minmax(110px, 0.7fr) 150px;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--imp-paper-alt);
+  border-bottom: 2px solid var(--imp-ink);
+  font-family: var(--imp-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--imp-ink-soft);
+}
+
+.preview-imprenta .imp-ledger-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.preview-imprenta .imp-ledger-row {
+  display: grid;
+  grid-template-columns: minmax(190px, 1.35fr) minmax(170px, 1.1fr) minmax(110px, 0.7fr) 150px;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1.5px solid var(--imp-ink);
+  background-color: var(--imp-card);
+  transition: background-color 120ms ease;
+}
+
+.preview-imprenta .imp-ledger-row:last-child {
+  border-bottom: none;
+}
+
+.preview-imprenta .imp-ledger-row:hover {
+  background-color: var(--imp-paper-alt);
+}
+
+.preview-imprenta .imp-ledger-word-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.preview-imprenta .imp-ledger-nahuat {
+  font-family: var(--imp-font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--imp-ink);
+  overflow-wrap: break-word;
+}
+
+.preview-imprenta .imp-ledger-phonetic {
+  font-family: var(--imp-font-mono);
+  font-size: 0.8125rem;
+  color: var(--imp-ink-soft);
+  letter-spacing: 0.01em;
+}
+
+.preview-imprenta .imp-ledger-spanish {
+  font-size: 0.975rem;
+  font-weight: 700;
+  color: var(--imp-ink);
+  margin: 0;
+}
+
+.preview-imprenta .imp-ledger-origin {
+  font-size: 0.78rem;
+  color: var(--imp-ink-soft);
+  margin: 0.15rem 0 0;
+}
+
+.preview-imprenta .imp-ledger-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.preview-imprenta .imp-stamp {
+  display: inline-block;
+  font-family: var(--imp-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.18rem 0.45rem;
+  border: 1.5px solid var(--imp-ink);
+  border-radius: 2px;
+  background-color: var(--imp-card);
+  color: var(--imp-ink);
+}
+
+.preview-imprenta .imp-stamp-grafia {
+  background-color: var(--imp-ink);
+  color: var(--imp-card);
+}
+
+.preview-imprenta .imp-ledger-audio-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.preview-imprenta .imp-no-audio {
+  font-family: var(--imp-font-mono);
+  font-size: 0.75rem;
+  color: var(--imp-ink-soft);
+  padding: 0.35rem 0.55rem;
+  border: 1.5px dashed var(--imp-ink-soft);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.preview-imprenta .imp-audio-notice {
+  margin-top: 0.75rem;
+  padding: 0.6rem 0.85rem;
+  background-color: var(--imp-paper-alt);
+  border: 1.5px solid var(--imp-ink);
+  border-radius: 2px;
+  font-family: var(--imp-font-mono);
+  font-size: 0.78rem;
+  color: var(--imp-ink);
+}
+
+@media (max-width: 760px) {
+  .preview-imprenta .imp-ledger-head {
+    display: none;
+  }
+
+  .preview-imprenta .imp-ledger-row {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+    padding: 1rem;
+  }
+
+  .preview-imprenta .imp-ledger-audio-col {
+    justify-content: flex-start;
+    margin-top: 0.2rem;
+  }
+}
+
+/* ---------- Animaciones táctiles acotadas ---------- */
+@keyframes imprenta-deal {
+  0% {
+    opacity: 0.4;
+    transform: translateY(-6px) rotate(-0.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes imprenta-token-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(1.22);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(1px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes imprenta-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  55% {
+    transform: translateX(5px);
+  }
+  80% {
+    transform: translateX(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-imprenta .imp-caller-card,
+  .preview-imprenta .imp-token,
+  .preview-imprenta .imp-loteria-card[data-shake="true"],
+  .preview-imprenta .imp-win-banner {
+    animation: none;
+  }
+}
